@@ -3,6 +3,8 @@
 import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@/lib/validation";
 import { RegisterDto } from "@/lib/validators/register.dto";
+import FormField from "./FormField";
+import SubmitButton from "./SubmitButton";
 
 type RegisterFormData = {
   fullName: string;
@@ -27,93 +29,54 @@ export default function RegisterForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full max-w-md">
-      <div>
-        <label
-          htmlFor="fullName"
-          className="block text-sm font-medium text-gray-700 mb-1"
-        >
-          Full Name
-        </label>
-        <input
-          id="fullName"
-          {...register("fullName")}
-          className={`w-full px-3 py-2 border rounded-md ${
-            errors.fullName ? "border-red-500 focus:border-red-500" : "border-gray-300 focus:border-blue-500"
-          }`}
-          placeholder="Enter your full name"
-        />
-        {errors.fullName && (
-          <p className="text-xs text-red-600 mt-1">{errors.fullName.message}</p>
-        )}
-      </div>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+      <FormField
+        id="fullName"
+        label="Full Name"
+        type="text"
+        icon="none"
+        placeholder="Full Name"
+        autoComplete="name"
+        error={errors.fullName?.message}
+        {...register("fullName")}
+      />
 
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-          Email
-        </label>
-        <input
-          id="email"
-          type="email"
-          {...register("email")}
-          className={`w-full px-3 py-2 border rounded-md ${
-            errors.email ? "border-red-500 focus:border-red-500" : "border-gray-300 focus:border-blue-500"
-          }`}
-          placeholder="you@example.com"
-        />
-        {errors.email && (
-          <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>
-        )}
-      </div>
+      <FormField
+        id="email"
+        label="Email"
+        type="email"
+        icon="mail"
+        placeholder="Email"
+        autoComplete="email"
+        error={errors.email?.message}
+        {...register("email")}
+      />
 
-      <div>
-        <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-          Password
-        </label>
-        <input
-          id="password"
-          type="password"
-          {...register("password")}
-          className={`w-full px-3 py-2 border rounded-md ${
-            errors.password ? "border-red-500 focus:border-red-500" : "border-gray-300 focus:border-blue-500"
-          }`}
-          placeholder="••••••••"
-        />
-        {errors.password && (
-          <p className="text-xs text-red-600 mt-1">{errors.password.message}</p>
-        )}
-      </div>
+      <FormField
+        id="password"
+        label="Password"
+        type="password"
+        icon="lock"
+        placeholder="Password"
+        autoComplete="new-password"
+        error={errors.password?.message}
+        {...register("password")}
+      />
 
-      <div>
-        <label
-          htmlFor="confirmPassword"
-          className="block text-sm font-medium text-gray-700 mb-1"
-        >
-          Confirm Password
-        </label>
-        <input
-          id="confirmPassword"
-          type="password"
-          {...register("confirmPassword")}
-          className={`w-full px-3 py-2 border rounded-md ${
-            errors.confirmPassword ? "border-red-500 focus:border-red-500" : "border-gray-300 focus:border-blue-500"
-          }`}
-          placeholder="••••••••"
-        />
-        {errors.confirmPassword && (
-          <p className="text-xs text-red-600 mt-1">
-            {errors.confirmPassword.message}
-          </p>
-        )}
-      </div>
+      <FormField
+        id="confirmPassword"
+        label="Confirm Password"
+        type="password"
+        icon="lock"
+        placeholder="Confirm Password"
+        autoComplete="new-password"
+        error={errors.confirmPassword?.message}
+        {...register("confirmPassword")}
+      />
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 disabled:bg-gray-400 font-medium transition-colors"
-      >
-        {isSubmitting ? "Creating account..." : "Register"}
-      </button>
+      <div className="pt-2">
+        <SubmitButton loading={isSubmitting}>Sign Up</SubmitButton>
+      </div>
     </form>
   );
 }

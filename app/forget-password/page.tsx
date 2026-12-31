@@ -1,33 +1,26 @@
 import Link from "next/link";
+import AuthShell from "@/components/AuthShell";
 import ForgetPasswordForm from "@/components/forms/ForgetPasswordForm";
 
 export default function ForgetPasswordPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="max-w-md w-full">
-        <nav className="mb-8 flex items-center justify-between">
-          <Link
-            href="/"
-            className="text-xl font-bold text-blue-600 hover:text-blue-700 transition-colors"
-          >
-            Wildlife Tourism Frontend
-          </Link>
+    <AuthShell
+      animal="tiger"
+      title="Forgot password?"
+      subtitle="Enter your email and we'll send you a secure reset link"
+      footer={
+        <>
+          Remembered it?{" "}
           <Link
             href="/login"
-            className="text-sm text-gray-600 hover:text-blue-600 transition-colors"
+            className="font-semibold text-forest-600 transition hover:text-forest-800"
           >
-            Back to login
+            Back to log in
           </Link>
-        </nav>
-
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Forget Password</h1>
-          <p className="text-gray-600 mb-6">
-            Enter your email and we will send you a reset link.
-          </p>
-          <ForgetPasswordForm />
-        </div>
-      </div>
-    </div>
+        </>
+      }
+    >
+      <ForgetPasswordForm />
+    </AuthShell>
   );
 }

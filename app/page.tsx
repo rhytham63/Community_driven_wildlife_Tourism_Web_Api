@@ -1,62 +1,27 @@
-import Link from "next/link";
+import Header from "@/components/home/Header";
+import SightingPredictor from "@/components/home/SightingPredictor";
+import ExploreFeatures from "@/components/home/ExploreFeatures";
+import EcoRoute from "@/components/home/EcoRoute";
+import RecentSightings from "@/components/home/RecentSightings";
+import BottomNav from "@/components/home/BottomNav";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
-      <nav className="w-full max-w-4xl flex items-center justify-between px-6 py-4 mb-12">
-        <div className="text-2xl font-bold text-blue-600">Wildlife Tourism Frontend</div>
-        <div className="space-x-6">
-          <Link href="/" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
-            Home
-          </Link>
-          <Link href="/login" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
-            Login
-          </Link>
-          <Link href="/register" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
-            Register
-          </Link>
-          <Link href="/forget-password" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
-            Forget Password
-          </Link>
-        </div>
-      </nav>
+    <div className="min-h-screen bg-cream pb-28 md:pb-12">
+      <Header />
 
-      <main className="max-w-2xl text-center">
-        <h1 className="text-4xl font-bold text-gray-900 mb-6">
-          Welcome to Wildlife Tourism Frontend
-        </h1>
-        <p className="text-lg text-gray-600 mb-10">
-          A simple authentication frontend built with Next.js, React Hook Form,
-          and class-validator.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <a
-            href="/login"
-            className="group relative p-8 bg-white border border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-200 transition-all"
-          >
-            <div className="absolute inset-0 bg-blue-100/50 group-hover:bg-blue-100 transition-all rounded-xl opacity-0 group-hover:opacity-100"></div>
-            <h3 className="text-xl font-semibold text-gray-900 z-10 relative">Login</h3>
-            <p className="text-gray-500 text-sm z-10 relative mt-2">Sign in to your account</p>
-          </a>
-          <a
-            href="/register"
-            className="group relative p-8 bg-white border border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-200 transition-all"
-          >
-            <div className="absolute inset-0 bg-blue-100/50 group-hover:bg-blue-100 transition-all rounded-xl opacity-0 group-hover:opacity-100"></div>
-            <h3 className="text-xl font-semibold text-gray-900 z-10 relative">Register</h3>
-            <p className="text-gray-500 text-sm z-10 relative mt-2">Create a new account</p>
-          </a>
-          <a
-            href="/forget-password"
-            className="group relative p-8 bg-white border border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-200 transition-all"
-          >
-            <div className="absolute inset-0 bg-blue-100/50 group-hover:bg-blue-100 transition-all rounded-xl opacity-0 group-hover:opacity-100"></div>
-            <h3 className="text-xl font-semibold text-gray-900 z-10 relative">Forget Password</h3>
-            <p className="text-gray-500 text-sm z-10 relative mt-2">Reset your password</p>
-          </a>
+      <main className="relative z-10 mx-auto -mt-20 w-full max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-start">
+          <div className="space-y-6">
+            <SightingPredictor />
+            <ExploreFeatures />
+            <EcoRoute />
+          </div>
+          <RecentSightings />
         </div>
       </main>
+
+      <BottomNav />
     </div>
   );
 }

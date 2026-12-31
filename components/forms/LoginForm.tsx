@@ -1,8 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@/lib/validation";
 import { LoginDto } from "@/lib/validators/login.dto";
+import { GoogleIcon } from "@/components/ui/icons";
+import FormField from "./FormField";
+import SubmitButton from "./SubmitButton";
 
 type LoginFormData = {
   email: string;
@@ -25,49 +29,53 @@ export default function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full max-w-md">
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-          Email
-        </label>
-        <input
-          id="email"
-          type="email"
-          {...register("email")}
-          className={`w-full px-3 py-2 border rounded-md ${
-            errors.email ? "border-red-500 focus:border-red-500" : "border-gray-300 focus:border-blue-500"
-          }`}
-          placeholder="you@example.com"
-        />
-        {errors.email && (
-          <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>
-        )}
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+      <FormField
+        id="email"
+        label="Email"
+        type="email"
+        icon="mail"
+        placeholder="you@example.com"
+        autoComplete="email"
+        error={errors.email?.message}
+        {...register("email")}
+      />
+
+      <FormField
+        id="password"
+        label="Password"
+        type="password"
+        icon="lock"
+        placeholder="Enter your password"
+        autoComplete="current-password"
+        error={errors.password?.message}
+        labelAction={
+          <Link
+            href="/forget-password"
+            className="text-sm font-semibold text-forest-600 transition hover:text-forest-800"
+          >
+            Forgot Password?
+          </Link>
+        }
+        {...register("password")}
+      />
+
+      <div className="pt-1">
+        <SubmitButton loading={isSubmitting}>Log In</SubmitButton>
       </div>
 
-      <div>
-        <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-          Password
-        </label>
-        <input
-          id="password"
-          type="password"
-          {...register("password")}
-          className={`w-full px-3 py-2 border rounded-md ${
-            errors.password ? "border-red-500 focus:border-red-500" : "border-gray-300 focus:border-blue-500"
-          }`}
-          placeholder="••••••••"
-        />
-        {errors.password && (
-          <p className="text-xs text-red-600 mt-1">{errors.password.message}</p>
-        )}
+      <div className="flex items-center gap-4 py-1 text-sm text-muted">
+        <span className="h-px flex-1 bg-forest-900/10" />
+        <span>or</span>
+        <span className="h-px flex-1 bg-forest-900/10" />
       </div>
 
       <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 disabled:bg-gray-400 font-medium transition-colors"
+        type="button"
+        className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-forest-900/10 bg-white text-[15px] font-medium text-muted transition hover:bg-forest-50"
       >
-        {isSubmitting ? "Signing in..." : "Login"}
+        <GoogleIcon className="h-5 w-5" />
+        Continue with google
       </button>
     </form>
   );
