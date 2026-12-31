@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
       <nav className="w-full max-w-4xl flex items-center justify-between px-6 py-4 mb-12">
-        <div className="text-2xl font-bold text-blue-600">MeroApp</div>
+        <div className="text-2xl font-bold text-blue-600">Wildlife Tourism Frontend</div>
         <div className="space-x-6">
           <Link href="/" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
             Home
@@ -23,7 +23,7 @@ export default function Home() {
 
       <main className="max-w-2xl text-center">
         <h1 className="text-4xl font-bold text-gray-900 mb-6">
-          Welcome to MeroApp
+          Welcome to Wildlife Tourism Frontend
         </h1>
         <p className="text-lg text-gray-600 mb-10">
           A simple authentication frontend built with Next.js, React Hook Form,

@@ -10,7 +10,7 @@ export default function ForgetPasswordPage() {
             href="/"
             className="text-xl font-bold text-blue-600 hover:text-blue-700 transition-colors"
           >
-            MeroApp
+            Wildlife Tourism Frontend
           </Link>
           <Link
             href="/login"
