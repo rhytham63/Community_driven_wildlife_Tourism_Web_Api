@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@/lib/validation";
-import { RegisterDto } from "@/lib/validators/register.dto";
+import { RegisterDto } from "@/lib/dto/register.dto";
 import FormField from "./FormField";
 import SubmitButton from "./SubmitButton";
 

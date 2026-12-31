@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@/lib/validation";
-import { ForgetPasswordDto } from "@/lib/validators/forget-password.dto";
+import { ForgetPasswordDto } from "@/lib/dto/forget-password.dto";
 import FormField from "./FormField";
 import SubmitButton from "./SubmitButton";
 

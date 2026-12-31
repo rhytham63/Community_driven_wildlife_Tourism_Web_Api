@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@/lib/validation";
-import { LoginDto } from "@/lib/validators/login.dto";
+import { LoginDto } from "@/lib/dto/login.dto";
 import { GoogleIcon } from "@/components/ui/icons";
 import FormField from "./FormField";
 import SubmitButton from "./SubmitButton";
