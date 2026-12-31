@@ -1,35 +1,30 @@
 "use client";
 
+import "reflect-metadata";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
-import { classValidatorResolver } from "@/lib/validation";
+import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { LoginDto } from "@/lib/dto/login.dto";
 import { GoogleIcon } from "@/components/ui/icons";
 import FormField from "./FormField";
 import SubmitButton from "./SubmitButton";
 
-type LoginFormData = {
-  email: string;
-  password: string;
-};
+const resolver = classValidatorResolver(LoginDto);
 
-export default function LoginForm() {
+export function LoginForm() {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<LoginFormData>({
-    resolver: classValidatorResolver(LoginDto),
-    mode: "onChange",
-  });
+  } = useForm<LoginDto>({ resolver });
 
-  const onSubmit = (data: LoginFormData) => {
+  const onValid = (data: LoginDto) => {
+    console.log("Login form values:", { ...data, password: "(hidden)" });
     alert("Ready to send to backend");
-    console.log("Login form data:", data);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit(onValid)} noValidate className="space-y-5">
       <FormField
         id="email"
         label="Email"

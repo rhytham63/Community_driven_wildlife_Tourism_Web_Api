@@ -1,35 +1,36 @@
 "use client";
 
-import { useForm } from "react-hook-form";
-import { classValidatorResolver } from "@/lib/validation";
+import "reflect-metadata";
+import { useForm, useWatch } from "react-hook-form";
+import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { RegisterDto } from "@/lib/dto/register.dto";
 import FormField from "./FormField";
+import PasswordStrength from "./PasswordStrength";
 import SubmitButton from "./SubmitButton";
 
-type RegisterFormData = {
-  fullName: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
+const resolver = classValidatorResolver(RegisterDto);
 
-export default function RegisterForm() {
+export function RegisterForm() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
-  } = useForm<RegisterFormData>({
-    resolver: classValidatorResolver(RegisterDto),
-    mode: "onChange",
-  });
+  } = useForm<RegisterDto>({ resolver });
 
-  const onSubmit = (data: RegisterFormData) => {
+  const password = useWatch({ control, name: "password" }) ?? "";
+
+  const onValid = (data: RegisterDto) => {
+    console.log("Register form values:", {
+      ...data,
+      password: "(hidden)",
+      confirmPassword: "(hidden)",
+    });
     alert("Ready to send to backend");
-    console.log("Register form data:", data);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit(onValid)} noValidate className="space-y-4">
       <FormField
         id="fullName"
         label="Full Name"
@@ -60,6 +61,14 @@ export default function RegisterForm() {
         placeholder="Password"
         autoComplete="new-password"
         error={errors.password?.message}
+        hint={
+          <div className="space-y-1.5">
+            <PasswordStrength id="password-strength" password={password} />
+            <p className="text-xs text-muted">
+              8 or more characters, with a letter and a number.
+            </p>
+          </div>
+        }
         {...register("password")}
       />
 

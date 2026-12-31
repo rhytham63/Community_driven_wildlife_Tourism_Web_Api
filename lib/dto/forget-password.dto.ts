@@ -1,6 +1,6 @@
-import { IsEmail, IsString } from "class-validator";
+import { IsEmail } from "class-validator";
 
 export class ForgetPasswordDto {
-  @IsEmail({}, { message: "Please enter a valid email address" })
-  email: string;
+  @IsEmail({}, { message: "Enter a valid email address." })
+  email = "";
 }

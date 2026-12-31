@@ -1,30 +1,19 @@
-import {
-  IsEmail,
-  IsString,
-  MinLength,
-  MaxLength,
-  Matches,
-  IsOptional,
-} from "class-validator";
+import { IsEmail, IsNotEmpty, Matches, MinLength } from "class-validator";
 import { Match } from "./match.decorator";
 
 export class RegisterDto {
-  @IsString({ message: "Full name is required" })
-  @MinLength(2, { message: "Full name must be at least 2 characters" })
-  fullName: string;
+  @IsNotEmpty({ message: "Enter your full name." })
+  fullName = "";
 
-  @IsEmail({}, { message: "Please enter a valid email address" })
-  email: string;
+  @IsEmail({}, { message: "Enter a valid email address." })
+  email = "";
 
-  @IsString({ message: "Password is required" })
-  @MinLength(8, { message: "Password must be at least 8 characters" })
-  @MaxLength(128, { message: "Password must not exceed 128 characters" })
-  @Matches(/[A-Z]/, { message: "Password must contain at least one uppercase letter" })
-  @Matches(/[a-z]/, { message: "Password must contain at least one lowercase letter" })
-  @Matches(/[0-9]/, { message: "Password must contain at least one number" })
-  password: string;
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d)/, {
+    message: "Use at least one letter and one number.",
+  })
+  @MinLength(8, { message: "Use at least 8 characters." })
+  password = "";
 
-  @IsString({ message: "Confirm password is required" })
-  @Match("password", { message: "Passwords do not match" })
-  confirmPassword: string;
+  @Match("password", { message: "Passwords don't match." })
+  confirmPassword = "";
 }

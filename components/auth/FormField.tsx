@@ -9,6 +9,7 @@ type FormFieldProps = ComponentPropsWithRef<"input"> & {
   error?: string;
   icon?: "mail" | "lock" | "none";
   labelAction?: ReactNode;
+  hint?: ReactNode;
 };
 
 export default function FormField({
@@ -16,6 +17,7 @@ export default function FormField({
   error,
   icon = "none",
   labelAction,
+  hint,
   type = "text",
   id,
   className,
@@ -44,6 +46,7 @@ export default function FormField({
           id={id}
           type={inputType}
           aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
           className={[
             "h-14 w-full rounded-2xl border bg-white text-[15px] text-ink shadow-[0_1px_2px_rgba(20,45,30,0.04)] outline-none transition placeholder:text-muted/70 focus:ring-4",
             Icon ? "pl-12" : "pl-5",
@@ -72,8 +75,16 @@ export default function FormField({
         ) : null}
       </div>
 
+      {hint && !error ? <div className="mt-2">{hint}</div> : null}
+
       {error ? (
-        <p className="mt-1.5 text-xs font-medium text-red-600">{error}</p>
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="mt-1.5 text-xs font-medium text-red-600"
+        >
+          {error}
+        </p>
       ) : null}
     </div>
   );

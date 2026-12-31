@@ -14,7 +14,10 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Wildlife Tourism Frontend",
+  title: {
+    default: "Wildlife Tourism Frontend",
+    template: "%s | Wildlife Tourism Frontend",
+  },
   description:
     "Community driven wildlife tourism — explore trails, spot wildlife and protect habitats.",
 };

@@ -1,32 +1,28 @@
 "use client";
 
+import "reflect-metadata";
 import { useForm } from "react-hook-form";
-import { classValidatorResolver } from "@/lib/validation";
+import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { ForgetPasswordDto } from "@/lib/dto/forget-password.dto";
 import FormField from "./FormField";
 import SubmitButton from "./SubmitButton";
 
-type ForgetPasswordFormData = {
-  email: string;
-};
+const resolver = classValidatorResolver(ForgetPasswordDto);
 
-export default function ForgetPasswordForm() {
+export function ForgetPasswordForm() {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<ForgetPasswordFormData>({
-    resolver: classValidatorResolver(ForgetPasswordDto),
-    mode: "onChange",
-  });
+  } = useForm<ForgetPasswordDto>({ resolver });
 
-  const onSubmit = (data: ForgetPasswordFormData) => {
+  const onValid = (data: ForgetPasswordDto) => {
+    console.log("Forget password form values:", data);
     alert("Ready to send to backend");
-    console.log("Forget password form data:", data);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit(onValid)} noValidate className="space-y-5">
       <FormField
         id="email"
         label="Email"
