@@ -1,66 +1,59 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
+      <nav className="w-full max-w-4xl flex items-center justify-between px-6 py-4 mb-12">
+        <div className="text-2xl font-bold text-blue-600">MeroApp</div>
+        <div className="space-x-6">
+          <Link href="/" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
+            Home
+          </Link>
+          <Link href="/login" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
+            Login
+          </Link>
+          <Link href="/register" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
+            Register
+          </Link>
+          <Link href="/forget-password" className="text-gray-700 font-medium hover:text-blue-600 transition-colors">
+            Forget Password
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      </nav>
+
+      <main className="max-w-2xl text-center">
+        <h1 className="text-4xl font-bold text-gray-900 mb-6">
+          Welcome to MeroApp
+        </h1>
+        <p className="text-lg text-gray-600 mb-10">
+          A simple authentication frontend built with Next.js, React Hook Form,
+          and class-validator.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/login"
+            className="group relative p-8 bg-white border border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-200 transition-all"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            <div className="absolute inset-0 bg-blue-100/50 group-hover:bg-blue-100 transition-all rounded-xl opacity-0 group-hover:opacity-100"></div>
+            <h3 className="text-xl font-semibold text-gray-900 z-10 relative">Login</h3>
+            <p className="text-gray-500 text-sm z-10 relative mt-2">Sign in to your account</p>
           </a>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/register"
+            className="group relative p-8 bg-white border border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-200 transition-all"
           >
-            Documentation
+            <div className="absolute inset-0 bg-blue-100/50 group-hover:bg-blue-100 transition-all rounded-xl opacity-0 group-hover:opacity-100"></div>
+            <h3 className="text-xl font-semibold text-gray-900 z-10 relative">Register</h3>
+            <p className="text-gray-500 text-sm z-10 relative mt-2">Create a new account</p>
+          </a>
+          <a
+            href="/forget-password"
+            className="group relative p-8 bg-white border border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-200 transition-all"
+          >
+            <div className="absolute inset-0 bg-blue-100/50 group-hover:bg-blue-100 transition-all rounded-xl opacity-0 group-hover:opacity-100"></div>
+            <h3 className="text-xl font-semibold text-gray-900 z-10 relative">Forget Password</h3>
+            <p className="text-gray-500 text-sm z-10 relative mt-2">Reset your password</p>
           </a>
         </div>
       </main>
